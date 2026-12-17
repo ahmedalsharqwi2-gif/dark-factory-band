@@ -1,0 +1,1107 @@
+{
+  "generatedAt": "2026-12-17T12:36:00Z",
+  "source": "band usage (local token ledger)",
+  "note": "Token usage and catalog-estimated USD equivalents, not provider billing. The seats ran on free-tier API keys; no money was spent.",
+  "daily": {
+    "rows": [
+      {
+        "period": "2026-12-16",
+        "archived": true,
+        "inputTokens": 254703,
+        "outputTokens": 1968,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 534774,
+        "reasoningTokens": 0,
+        "totalCost": 0.12402796999999996,
+        "missingPricing": false,
+        "pricing": [
+          {
+            "costKind": "estimated_equivalent",
+            "currency": "USD",
+            "source": "usage_import",
+            "amountUsd": 0.12402796999999996,
+            "missingPricing": false
+          }
+        ],
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 243850,
+            "outputTokens": 1967,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 534774,
+            "reasoningTokens": 0,
+            "cost": 0.11578321999999998,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.11578321999999998,
+                "missingPricing": false
+              }
+            ]
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "inputTokens": 10853,
+            "outputTokens": 1,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 0,
+            "reasoningTokens": 0,
+            "cost": 0.008244749999999999,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.008244749999999999,
+                "missingPricing": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "period": "2026-12-17",
+        "archived": true,
+        "inputTokens": 878858,
+        "outputTokens": 28255,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 3669555,
+        "reasoningTokens": 0,
+        "totalCost": 0.65819053,
+        "missingPricing": false,
+        "pricing": [
+          {
+            "costKind": "estimated_equivalent",
+            "currency": "USD",
+            "source": "usage_import",
+            "amountUsd": 0.6581905299999999,
+            "missingPricing": false
+          }
+        ],
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 744747,
+            "outputTokens": 18424,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 3249916,
+            "reasoningTokens": 0,
+            "cost": 0.45513908,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.45513908,
+                "missingPricing": false
+              }
+            ]
+          },
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "inputTokens": 134111,
+            "outputTokens": 9831,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 419639,
+            "reasoningTokens": 0,
+            "cost": 0.20305145,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.20305145,
+                "missingPricing": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "blocks": [],
+    "totals": {
+      "inputTokens": 1133561,
+      "outputTokens": 30223,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 4204329,
+      "reasoningTokens": 0,
+      "totalCost": 0.7822185,
+      "missingPricing": false,
+      "pricing": [
+        {
+          "costKind": "estimated_equivalent",
+          "currency": "USD",
+          "source": "usage_import",
+          "amountUsd": 0.7822184999999999,
+          "missingPricing": false
+        }
+      ]
+    }
+  },
+  "agents": [
+    {
+      "peerName": "(unattributed)",
+      "sessionCount": 27,
+      "inputTokens": 1281427,
+      "outputTokens": 31181,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 4694696,
+      "reasoningTokens": 0,
+      "totalCost": 0.85452681
+    }
+  ],
+  "sessions": {
+    "sessions": [
+      {
+        "provider": "gemini",
+        "sessionId": "3a32fb5f-aadd-43f1-b40c-2bcd03c81d8d",
+        "projectPath": "",
+        "inputTokens": 104800,
+        "outputTokens": 9094,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 293470,
+        "reasoningTokens": 0,
+        "totalCost": 0.1737325,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "inputTokens": 104800,
+            "outputTokens": 9094,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 293470,
+            "reasoningTokens": 0,
+            "cost": 0.1737325,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.1737325,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "session-2026-12-17T06-34-0a578e60",
+        "projectPath": "",
+        "inputTokens": 222416,
+        "outputTokens": 5246,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 1033666,
+        "reasoningTokens": 0,
+        "totalCost": 0.12910478,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 222416,
+            "outputTokens": 5246,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 1033666,
+            "reasoningTokens": 0,
+            "cost": 0.12910478,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.12910478,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "session-2026-12-17T06-34-429bfa6a",
+        "projectPath": "",
+        "inputTokens": 86026,
+        "outputTokens": 7324,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 644321,
+        "reasoningTokens": 0,
+        "totalCost": 0.08732493000000001,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 86026,
+            "outputTokens": 7324,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 644321,
+            "reasoningTokens": 0,
+            "cost": 0.08732493000000001,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.08732493000000001,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "42777920-1942-493a-b32b-275dff7e5fbf",
+        "projectPath": "",
+        "inputTokens": 96718,
+        "outputTokens": 348,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 311337,
+        "reasoningTokens": 0,
+        "totalCost": 0.04469551,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 96718,
+            "outputTokens": 348,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 311337,
+            "reasoningTokens": 0,
+            "cost": 0.04469551,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.04469551,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "43122a91-9ae1-43c2-b94a-1fada0499115",
+        "projectPath": "",
+        "inputTokens": 54758,
+        "outputTokens": 742,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 252173,
+        "reasoningTokens": 0,
+        "totalCost": 0.03041009,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 54758,
+            "outputTokens": 742,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 252173,
+            "reasoningTokens": 0,
+            "cost": 0.03041009,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.03041009,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "9e1e05f0-7898-4358-b885-07c375ef8b74",
+        "projectPath": "",
+        "inputTokens": 29311,
+        "outputTokens": 737,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 126169,
+        "reasoningTokens": 0,
+        "totalCost": 0.02931895,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3-flash-preview",
+            "inputTokens": 29311,
+            "outputTokens": 737,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 126169,
+            "reasoningTokens": 0,
+            "cost": 0.02931895,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.02931895,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "39e8a1a1-d65f-4abe-9ea3-46bd1de8e7d2",
+        "projectPath": "",
+        "inputTokens": 51148,
+        "outputTokens": 610,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 179030,
+        "reasoningTokens": 0,
+        "totalCost": 0.0276128,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 51148,
+            "outputTokens": 610,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 179030,
+            "reasoningTokens": 0,
+            "cost": 0.0276128,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.0276128,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "4908d6e4-e2e5-4612-93c7-1d5ba34cd66c",
+        "projectPath": "",
+        "inputTokens": 47015,
+        "outputTokens": 761,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 201088,
+        "reasoningTokens": 0,
+        "totalCost": 0.027452140000000003,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 47015,
+            "outputTokens": 761,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 201088,
+            "reasoningTokens": 0,
+            "cost": 0.027452140000000003,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.027452140000000003,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "586e35fe-a181-4fe5-b93d-814ac9cadc73",
+        "projectPath": "",
+        "inputTokens": 45362,
+        "outputTokens": 801,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 195741,
+        "reasoningTokens": 0,
+        "totalCost": 0.02649333,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 45362,
+            "outputTokens": 801,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 195741,
+            "reasoningTokens": 0,
+            "cost": 0.02649333,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.02649333,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "f7e8c031-23a6-4f31-b7ce-86a998878a26",
+        "projectPath": "",
+        "inputTokens": 49773,
+        "outputTokens": 1111,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 176701,
+        "reasoningTokens": 0,
+        "totalCost": 0.026255430000000003,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 49773,
+            "outputTokens": 1111,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 176701,
+            "reasoningTokens": 0,
+            "cost": 0.026255430000000003,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.026255430000000003,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "0928fe8e-3016-4a40-98e0-b49ebf4f3e65",
+        "projectPath": "",
+        "inputTokens": 45309,
+        "outputTokens": 592,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 197290,
+        "reasoningTokens": 0,
+        "totalCost": 0.0256164,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 45309,
+            "outputTokens": 592,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 197290,
+            "reasoningTokens": 0,
+            "cost": 0.0256164,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.0256164,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "cd92da8b-011c-4aab-aa9a-3838b13c7bd1",
+        "projectPath": "",
+        "inputTokens": 49393,
+        "outputTokens": 405,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 162624,
+        "reasoningTokens": 0,
+        "totalCost": 0.02486412,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 49393,
+            "outputTokens": 405,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 162624,
+            "reasoningTokens": 0,
+            "cost": 0.02486412,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.02486412,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "30946ae9-58c7-4bf6-b4ca-a8485a0ac6bb",
+        "projectPath": "",
+        "inputTokens": 48049,
+        "outputTokens": 598,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 172843,
+        "reasoningTokens": 0,
+        "totalCost": 0.024829989999999996,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 48049,
+            "outputTokens": 598,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 172843,
+            "reasoningTokens": 0,
+            "cost": 0.024829989999999996,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.024829989999999996,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "204cbd3f-8ac4-4411-9ecf-fd12fdb07fd5",
+        "projectPath": "",
+        "inputTokens": 46363,
+        "outputTokens": 451,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 195071,
+        "reasoningTokens": 0,
+        "totalCost": 0.02378853,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 46363,
+            "outputTokens": 451,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 195071,
+            "reasoningTokens": 0,
+            "cost": 0.02378853,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.02378853,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "c6134ef2-90de-481a-94ee-12d42900c9b9",
+        "projectPath": "",
+        "inputTokens": 43022,
+        "outputTokens": 405,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 144331,
+        "reasoningTokens": 0,
+        "totalCost": 0.02345653,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 43022,
+            "outputTokens": 405,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 144331,
+            "reasoningTokens": 0,
+            "cost": 0.02345653,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.02345653,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "2f5e6ea4-7fd9-441d-9e31-e957c2db8972",
+        "projectPath": "",
+        "inputTokens": 37467,
+        "outputTokens": 477,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 99677,
+        "reasoningTokens": 0,
+        "totalCost": 0.02167041,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 37467,
+            "outputTokens": 477,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 99677,
+            "reasoningTokens": 0,
+            "cost": 0.02167041,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.02167041,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "8bc64569-a97a-4ac8-ae86-ab5a1d462120",
+        "projectPath": "",
+        "inputTokens": 34262,
+        "outputTokens": 221,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 73247,
+        "reasoningTokens": 0,
+        "totalCost": 0.015098510000000002,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 34262,
+            "outputTokens": 221,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 73247,
+            "reasoningTokens": 0,
+            "cost": 0.015098510000000002,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.015098510000000002,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "2828ac06-04ad-449e-b8e8-2b87f1b608ba",
+        "projectPath": "",
+        "inputTokens": 31433,
+        "outputTokens": 257,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 44732,
+        "reasoningTokens": 0,
+        "totalCost": 0.01420686,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 31433,
+            "outputTokens": 257,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 44732,
+            "reasoningTokens": 0,
+            "cost": 0.01420686,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.01420686,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "4a71477c-a4ab-40b1-8b1b-c3c824b0c385",
+        "projectPath": "",
+        "inputTokens": 27671,
+        "outputTokens": 150,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 22373,
+        "reasoningTokens": 0,
+        "totalCost": 0.01289999,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 27671,
+            "outputTokens": 150,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 22373,
+            "reasoningTokens": 0,
+            "cost": 0.01289999,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.01289999,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "session-2026-12-17T05-55-7ad1db1c",
+        "projectPath": "",
+        "inputTokens": 27381,
+        "outputTokens": 144,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 24420,
+        "reasoningTokens": 0,
+        "totalCost": 0.0122769,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 27381,
+            "outputTokens": 144,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 24420,
+            "reasoningTokens": 0,
+            "cost": 0.0122769,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.0122769,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "28ddefc6-4727-49e2-8044-7b0e3573b4b2",
+        "projectPath": "",
+        "inputTokens": 27384,
+        "outputTokens": 193,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 22364,
+        "reasoningTokens": 0,
+        "totalCost": 0.01201612,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 27384,
+            "outputTokens": 193,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 22364,
+            "reasoningTokens": 0,
+            "cost": 0.01201612,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.01201612,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "33a6e638-d9ae-46c5-9f6d-bed45fdbbcc9",
+        "projectPath": "",
+        "inputTokens": 12302,
+        "outputTokens": 293,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 91520,
+        "reasoningTokens": 0,
+        "totalCost": 0.0117712,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 12302,
+            "outputTokens": 293,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 91520,
+            "reasoningTokens": 0,
+            "cost": 0.0117712,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.0117712,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "834b977d-0a77-4ead-9b35-13b1ba9944ff",
+        "projectPath": "",
+        "inputTokens": 27602,
+        "outputTokens": 216,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 22365,
+        "reasoningTokens": 0,
+        "totalCost": 0.01175155,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 27602,
+            "outputTokens": 216,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 22365,
+            "reasoningTokens": 0,
+            "cost": 0.01175155,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.01175155,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "a2968599-a4d1-425d-b956-92cdfa5439c5",
+        "projectPath": "",
+        "inputTokens": 10853,
+        "outputTokens": 1,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "reasoningTokens": 0,
+        "totalCost": 0.008244749999999999,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.8-flash",
+            "inputTokens": 10853,
+            "outputTokens": 1,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 0,
+            "reasoningTokens": 0,
+            "cost": 0.008244749999999999,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.008244749999999999,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "58668554-b4e7-4652-b4d8-1b09e4748dbe",
+        "projectPath": "",
+        "inputTokens": 11449,
+        "outputTokens": 1,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "reasoningTokens": 0,
+        "totalCost": 0.0041397,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 11449,
+            "outputTokens": 1,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 0,
+            "reasoningTokens": 0,
+            "cost": 0.0041397,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.0041397,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "c161b12f-a409-4c88-b8c5-094e38774946",
+        "projectPath": "",
+        "inputTokens": 10854,
+        "outputTokens": 2,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 0,
+        "reasoningTokens": 0,
+        "totalCost": 0.0037537,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 10854,
+            "outputTokens": 2,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 0,
+            "reasoningTokens": 0,
+            "cost": 0.0037537,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.0037537,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      },
+      {
+        "provider": "gemini",
+        "sessionId": "40ba235f-e919-49bb-afc3-716c95dba557",
+        "projectPath": "",
+        "inputTokens": 3306,
+        "outputTokens": 1,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 8143,
+        "reasoningTokens": 0,
+        "totalCost": 0.0017410899999999998,
+        "models": [
+          {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "inputTokens": 3306,
+            "outputTokens": 1,
+            "cacheCreationTokens": 0,
+            "cacheReadTokens": 8143,
+            "reasoningTokens": 0,
+            "cost": 0.0017410899999999998,
+            "missingPricing": false,
+            "pricing": [
+              {
+                "costKind": "estimated_equivalent",
+                "currency": "USD",
+                "source": "usage_import",
+                "amountUsd": 0.0017410899999999998,
+                "missingPricing": false
+              }
+            ]
+          }
+        ],
+        "archived": true
+      }
+    ],
+    "agents": [
+      {
+        "peerName": "(unattributed)",
+        "sessionCount": 27,
+        "inputTokens": 1281427,
+        "outputTokens": 31181,
+        "cacheCreationTokens": 0,
+        "cacheReadTokens": 4694696,
+        "reasoningTokens": 0,
+        "totalCost": 0.85452681
+      }
+    ],
+    "totals": {
+      "inputTokens": 1281427,
+      "outputTokens": 31181,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 4694696,
+      "reasoningTokens": 0,
+      "totalCost": 0.85452681,
+      "missingPricing": false
+    }
+  }
+}
