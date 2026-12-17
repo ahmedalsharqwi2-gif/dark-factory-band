@@ -1,0 +1,32 @@
+{
+  "kind": "layered",
+  "title": "Exposure Service Architecture",
+  "layers": [
+    {
+      "id": "api",
+      "title": "HTTP API Layer",
+      "items": [
+        { "id": "router", "label": "HTTP Router & Auth Middleware" },
+        { "id": "idempotency", "label": "Idempotency & Stale Time Filter" }
+      ]
+    },
+    {
+      "id": "logic",
+      "title": "Core Engine",
+      "items": [
+        { "id": "domain_rules", "label": "Releases, Advisories, Scans, Exposures, Plans & Risk Weight" }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Persistence",
+      "items": [
+        { "id": "sqlite_store", "label": "SQLite Database (Crash-safe)" }
+      ]
+    }
+  ],
+  "flows": [
+    { "from": "api", "to": "logic", "label": "Validated Requests" },
+    { "from": "logic", "to": "storage", "label": "Persistent State & Export/Import" }
+  ]
+}
