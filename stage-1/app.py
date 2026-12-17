@@ -57,6 +57,23 @@ PACKAGE_RE = re.compile(r'^[a-z0-9][a-z0-9-]{0,63}$')
 ID_RE = re.compile(r'^[A-Za-z0-9_.:-]{1,64}$')
 
 class ExposureHandler(BaseHTTPRequestHandler):
+    def authenticate(self):
+        auth = self.headers.get("Authorization", "")
+        if not auth.startswith("Bearer "):
+            return None, 401, "unauthenticated"
+        token = auth[7:].strip()
+        st = get_state()
+        if token == st.get("feed_token"):
+            return ("feed", token), 200, None
+        if token == st.get("scanner_token"):
+            return ("scanner", token), 200, None
+        if token == st.get("ops_token"):
+            return ("ops", token), 200, None
+        for tid, tok in st.get("teams", {}).items():
+            if token == tok:
+                return ("team", tid), 200, None
+        return None, 401, "unauthenticated"
+
     def do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
