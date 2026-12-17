@@ -59,148 +59,84 @@ ID_RE = re.compile(r'^[A-Za-z0-9_.:-]{1,64}$')
 class ExposureHandler(BaseHTTPRequestHandler):
     def authenticate(self):
         auth = self.headers.get("Authorization", "")
-        if not auth.startswith("Bearer "):
-            return None, 401, "unauthenticated"
-        token = auth[7:].strip()
-        st = get_state()
-        if token == st.get("feed_token"):
-            return ("feed", token), 200, None
-        if token == st.get("scanner_token"):
-            return ("scanner", token), 200, None
-        if token == st.get("ops_token"):
-            return ("ops", token), 200, None
+        if not auth.startswith("Bearer "): return None, 401, "unauthenticated"
+        token = auth[7:].strip(); st = get_state()
+        if token == st.get("feed_token"): return ("feed", "feed"), 200, None
+        if token == st.get("scanner_token"): return ("scanner", "scanner"), 200, None
+        if token == st.get("ops_token"): return ("ops", "ops"), 200, None
         for tid, tok in st.get("teams", {}).items():
-            if token == tok:
-                return ("team", tid), 200, None
+            if token == tok: return ("team", tid), 200, None
         return None, 401, "unauthenticated"
 
-    def do_GET(self):
-        parsed = urlparse(self.path)
-        path = parsed.path
-        if path == '/health':
-            self.send_response(200)
-            self.end_headers()
-            self.wfile.write(b'OK')
-            return
-        elif path == '/_test/export':
-            st = get_state()
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json')
-            self.end_headers()
-            self.wfile.write(json.dumps(st).encode('utf-8'))
-            return
+    def send_json(self, status, data):
+        self.send_response(status); self.send_header('Content-Type', 'application/json'); self.end_headers()
+        self.wfile.write(json.dumps(data).encode('utf-8'))
 
-        self.send_response(404)
-        self.send_header('Content-Type', 'application/json')
-        self.end_headers()
-        self.wfile.write(json.dumps({"error": {"code": "not_found", "message": "not found"}}).encode('utf-8'))
+    def do_GET(self):
+        parsed = urlparse(self.path); path = parsed.path
+        if path == '/health':
+            self.send_response(200); self.end_headers(); self.wfile.write(b'OK'); return
+        elif path == '/_test/export':
+            self.send_json(200, get_state()); return
+        elif path.startswith('/deployments/') and path.count('/') == 2:
+            did = path.split('/')[-1]; auth, status, err = self.authenticate()
+            if err: return self.send_error_resp(status, err, err)
+            role, ident = auth; st = get_state(); dep = st["deployments"].get(did)
+            if not dep or (role == "team" and dep["team_id"] != ident): return self.send_error_resp(404, "not_found", "not found")
+            if role not in ["ops", "team"]: return self.send_error_resp(403, "forbidden", "forbidden")
+            return self.send_json(200, {"deployment": dep})
+        self.send_error_resp(404, "not_found", "not found")
 
     def do_POST(self):
-        parsed = urlparse(self.path)
-        path = parsed.path
+        parsed = urlparse(self.path); path = parsed.path
         content_length = int(self.headers.get('Content-Length', 0))
         body_bytes = self.rfile.read(content_length) if content_length > 0 else b''
-
         if path == '/_test/reset':
-            try:
-                data = json.loads(body_bytes.decode('utf-8')) if body_bytes else {}
-            except Exception:
-                self.send_error_resp(422, "validation_failed", "invalid json")
-                return
-
-            # Validate reset body
-            if not isinstance(data, dict):
-                self.send_error_resp(422, "validation_failed", "body must be object")
-                return
-            
-            teams = data.get("teams")
-            deployments = data.get("deployments")
-            feed_token = data.get("feed_token")
-            scanner_token = data.get("scanner_token")
-            ops_token = data.get("ops_token")
-
-            if not isinstance(teams, list) or not isinstance(deployments, list):
-                self.send_error_resp(422, "validation_failed", "teams and deployments required")
-                return
-            if not isinstance(feed_token, str) or not isinstance(scanner_token, str) or not isinstance(ops_token, str):
-                self.send_error_resp(422, "validation_failed", "tokens required")
-                return
-
-            team_ids = set()
-            teams_map = {}
+            try: data = json.loads(body_bytes.decode('utf-8'))
+            except: return self.send_error_resp(422, "validation_failed", "bad json")
+            teams, deps, ft, stok, ot = data.get("teams"), data.get("deployments"), data.get("feed_token"), data.get("scanner_token"), data.get("ops_token")
+            if not isinstance(teams, list) or not isinstance(deps, list) or not ft or not stok or not ot: return self.send_error_resp(422, "validation_failed", "missing")
+            t_ids, t_map = set(), {}
             for t in teams:
-                if not isinstance(t, dict):
-                    self.send_error_resp(422, "validation_failed", "team must be dict")
-                    return
-                tid = t.get("team_id")
-                tok = t.get("token")
-                if not tid or not tok or not isinstance(tid, str) or not isinstance(tok, str):
-                    self.send_error_resp(422, "validation_failed", "invalid team fields")
-                    return
-                team_ids.add(tid)
-                teams_map[tid] = tok
-
-            deployments_map = {}
-            for d in deployments:
-                if not isinstance(d, dict):
-                    self.send_error_resp(422, "validation_failed", "deployment must be dict")
-                    return
-                did = d.get("deployment_id")
-                dtid = d.get("team_id")
-                crit = d.get("criticality")
-                wins = d.get("windows")
-                if not did or not dtid or dtid not in team_ids:
-                    self.send_error_resp(422, "validation_failed", "invalid deployment reference")
-                    return
-                if not isinstance(crit, int) or not (1 <= crit <= 5):
-                    self.send_error_resp(422, "validation_failed", "invalid criticality")
-                    return
-                if not isinstance(wins, list) or not wins or not all(isinstance(w, int) and 0 <= w <= 6 for w in wins):
-                    self.send_error_resp(422, "validation_failed", "invalid windows")
-                    return
-                deployments_map[did] = {
-                    "deployment_id": did,
-                    "team_id": dtid,
-                    "criticality": crit,
-                    "windows": sorted(list(set(wins))),
-                    "packages": [],
-                    "last_scan_day": None
-                }
-
-            new_state = {
-                "teams": teams_map,
-                "deployments": deployments_map,
-                "feed_token": feed_token,
-                "scanner_token": scanner_token,
-                "ops_token": ops_token,
-                "highest_day": 0,
-                "releases": [],
-                "advisories": [],
-                "scans": {},
-                "changes": {},
-                "plans": {},
-                "tokens_history": {},
-                "idempotency": {}
-            }
-            save_state(new_state)
-            self.send_response(204)
-            self.end_headers()
-            return
-
+                tid, tok = t.get("team_id"), t.get("token")
+                if not tid or not tok: return self.send_error_resp(422, "validation_failed", "inv team")
+                t_ids.add(tid); t_map[tid] = tok
+            d_map = {}
+            for d in deps:
+                did, dtid, crit, wins = d.get("deployment_id"), d.get("team_id"), d.get("criticality"), d.get("windows")
+                if not did or dtid not in t_ids or not (1 <= crit <= 5) or not wins: return self.send_error_resp(422, "validation_failed", "inv dep")
+                d_map[did] = {"deployment_id": did, "team_id": dtid, "criticality": crit, "windows": sorted(list(set(wins))), "packages": [], "last_scan_day": None}
+            save_state({"teams": t_map, "deployments": d_map, "feed_token": ft, "scanner_token": stok, "ops_token": ot, "highest_day": 0, "releases": [], "advisories": [], "scans": {}, "changes": {}, "plans": {}, "tokens_history": {}, "idempotency": {}})
+            self.send_response(204); self.end_headers(); return
         elif path == '/_test/import':
-            try:
-                data = json.loads(body_bytes.decode('utf-8')) if body_bytes else {}
-            except Exception:
-                self.send_error_resp(422, "validation_failed", "invalid json")
-                return
-            if not isinstance(data, dict) or "teams" not in data or "deployments" not in data:
-                self.send_error_resp(422, "validation_failed", "invalid import state")
-                return
-            save_state(data)
-            self.send_response(204)
-            self.end_headers()
-            return
-
+            try: data = json.loads(body_bytes.decode('utf-8'))
+            except: return self.send_error_resp(422, "validation_failed", "bad json")
+            save_state(data); self.send_response(204); self.end_headers(); return
+        elif path == '/releases':
+            auth, status, err = self.authenticate()
+            if err: return self.send_error_resp(status, err, err)
+            if auth[0] != "feed": return self.send_error_resp(403, "forbidden", "forbidden")
+            key = self.headers.get("Idempotency-Key")
+            if not key or not (1 <= len(key) <= 200): return self.send_error_resp(422, "validation_failed", "inv key")
+            try: data = json.loads(body_bytes.decode('utf-8'))
+            except: return self.send_error_resp(422, "validation_failed", "bad json")
+            pkg, ver, day = data.get("package"), data.get("version"), data.get("day")
+            if not pkg or not ver or day is None or not PACKAGE_RE.match(pkg) or not VERSION_RE.match(ver) or not isinstance(day, int) or day < 0 or len(data) != 3:
+                return self.send_error_resp(422, "validation_failed", "inv fields")
+            import hashlib
+            h = hashlib.sha256(body_bytes).hexdigest()
+            st, fk = get_state(), f"{auth[1]}:{key}"
+            if fk in st["idempotency"]:
+                r = st["idempotency"][fk]
+                if r["path"] != path or r["body_hash"] != h: return self.send_error_resp(409, "idempotency_key_reuse", "reuse")
+                return self.send_json(r["status"], r["resp"])
+            if day < st["highest_day"]: return self.send_error_resp(409, "stale_time", "stale")
+            for r in st["releases"]:
+                if r["package"] == pkg and r["version"] == ver: return self.send_error_resp(409, "already_released", "exists")
+            rel = {"package": pkg, "version": ver, "day": day}; st["releases"].append(rel)
+            if day > st["highest_day"]: st["highest_day"] = day
+            st["idempotency"][fk] = {"path": path, "body_hash": h, "status": 201, "resp": {"release": rel}}
+            save_state(st); return self.send_json(201, {"release": rel})
         self.send_error_resp(404, "not_found", "not found")
 
     def send_error_resp(self, status, code, message):
