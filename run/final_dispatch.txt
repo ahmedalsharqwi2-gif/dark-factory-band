@@ -1,0 +1,11 @@
+Build the Exposure service, stage 1 only. The repository is this working directory; the specification is /tmp/starfield/challenges/exposure/spec/stage-1.md — read it once, in one command, then work from what you read.
+
+Deliver stage-1/: the source, a Dockerfile, and a RUN.md that builds and starts the service with no manual steps. Build it to the specification exactly: routes, status codes, error codes, the day rule, and persistence across a restart.
+
+Rules you must follow, they are not optional:
+- Three tool calls per turn. A turn that makes more fails completely.
+- Write at most 60 lines per tool call. A single huge write fails to parse and loses the turn.
+- No item is done until its commit hash is in the room and another seat has verified that revision with /tmp/gate.sh /tmp/band-work/final.
+- Post one message per turn. Do not read the room; it is delivered to you.
+
+Architect: plan, then hand the first work item to the Implementer with the specification text. Implementer: build and commit. Auditor: re-run /tmp/gate.sh yourself and check the routes with real requests before you accept.
