@@ -57,8 +57,33 @@ rules came out of that and are written into the mandates:
 - The first commits included a stray database file; the repository now ignores databases,
   keys and caches.
 
-## Where it stands
+## Where it stands (17 December 2026)
 
-Stage 1 of the Exposure track is in progress: the service starts, answers `GET /health`, and
-`POST /_test/reset` follows the specification. The remaining routes are being added one commit
-at a time, each verified with the official harness before it is accepted.
+Honest numbers, from runs on this machine with free-tier API keys:
+
+- The service starts, answers `GET /health`, and `POST /_test/reset` follows the specification.
+- `POST /releases` is wired and answers `401 unauthenticated` to a request with no token, which
+  is what the specification asks for.
+- Against the official harness, **2 of the 8 stage-1 checks pass**. The rest fail with 404 on
+  routes that are not written yet: `POST /advisories`, `POST /advisories/{id}/exploited`,
+  `POST /deployments/{id}/changes`, `POST /deployments/{id}/scans`, `POST /tokens`, `POST /plans`,
+  `GET /exposures`, `GET /summary`.
+- Commits in this repository are real and each one was checked with the gate script before it was
+  accepted. Nothing here was written by hand between a dispatch and a commit.
+
+### What limits it
+
+The seats run on free-tier keys. A BAND turn sends the whole room and the tool schema with every
+call, about 30-34k tokens, and one turn can make a dozen calls. The free tier allows 250,000 input
+tokens per minute per project, and under load the model answers `503 high demand`, which makes the
+harness retry and spend the budget again. In practice a seat gets a handful of turns before the
+provider refuses, and a turn that dies takes its work with it.
+
+Two rules came out of that and are in the mandates: three tool calls per turn, and at most about
+sixty lines written per call. They help, and they do not remove the ceiling.
+
+### What that means
+
+This is a working factory with a partial product, not a finished service. Three seats coordinate,
+hand off, commit and review; the reviewer rejects work that has no commit behind it. The service
+they have built so far passes the first checks of stage 1 and stops where the quota stopped them.
