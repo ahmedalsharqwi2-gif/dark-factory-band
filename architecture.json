@@ -1,32 +1,35 @@
 {
   "kind": "layered",
-  "title": "Exposure Service Architecture",
+  "title": "Exposure Service Architecture - Stage 1",
   "layers": [
     {
-      "id": "api",
-      "title": "HTTP API Layer",
+      "id": "clients",
+      "title": "Clients",
       "items": [
-        { "id": "router", "label": "HTTP Router & Auth Middleware" },
-        { "id": "idempotency", "label": "Idempotency & Stale Time Filter" }
+        { "id": "feed", "label": "Feed" },
+        { "id": "scanner", "label": "Scanner" },
+        { "id": "team", "label": "Team" },
+        { "id": "ops", "label": "Ops" }
       ]
     },
     {
-      "id": "logic",
-      "title": "Core Engine",
+      "id": "service",
+      "title": "Exposure Service",
       "items": [
-        { "id": "domain_rules", "label": "Releases, Advisories, Scans, Exposures, Plans & Risk Weight" }
+        { "id": "api", "label": "HTTP API (stage-1/)" },
+        { "id": "engine", "label": "Exposure & Plan Engine" }
       ]
     },
     {
       "id": "storage",
-      "title": "Persistence",
+      "title": "Storage",
       "items": [
-        { "id": "sqlite_store", "label": "SQLite Database (Crash-safe)" }
+        { "id": "persistence", "label": "Durable State Store" }
       ]
     }
   ],
   "flows": [
-    { "from": "api", "to": "logic", "label": "Validated Requests" },
-    { "from": "logic", "to": "storage", "label": "Persistent State & Export/Import" }
+    { "from": "clients", "to": "service", "label": "HTTPS / Bearer Token" },
+    { "from": "service", "to": "storage", "label": "Filesystem State" }
   ]
 }

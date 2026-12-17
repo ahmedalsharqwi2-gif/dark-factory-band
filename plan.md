@@ -1,49 +1,50 @@
-# Exposure Service Stage 1 Implementation Plan
+# Exposure Service Stage 1 - Plan
 
-## Objective
-Implement Stage 1 of the Exposure service in `stage-1/`, adhering strictly to `/tmp/starfield/challenges/exposure/spec/stage-1.md`.
-
-## Architecture
+## Architecture Diagram
 
 ```arch
 {
   "kind": "layered",
-  "title": "Exposure Service Architecture",
+  "title": "Exposure Service Architecture - Stage 1",
   "layers": [
     {
-      "id": "api",
-      "title": "HTTP API Layer",
+      "id": "clients",
+      "title": "Clients",
       "items": [
-        { "id": "router", "label": "HTTP Router & Auth Middleware" },
-        { "id": "idempotency", "label": "Idempotency & Stale Time Filter" }
+        { "id": "feed", "label": "Feed" },
+        { "id": "scanner", "label": "Scanner" },
+        { "id": "team", "label": "Team" },
+        { "id": "ops", "label": "Ops" }
       ]
     },
     {
-      "id": "logic",
-      "title": "Core Engine",
+      "id": "service",
+      "title": "Exposure Service",
       "items": [
-        { "id": "domain_rules", "label": "Releases, Advisories, Scans, Exposures, Plans & Risk Weight" }
+        { "id": "api", "label": "HTTP API (stage-1/)" },
+        { "id": "engine", "label": "Exposure & Plan Engine" }
       ]
     },
     {
       "id": "storage",
-      "title": "Persistence",
+      "title": "Storage",
       "items": [
-        { "id": "sqlite_store", "label": "SQLite Database (Crash-safe)" }
+        { "id": "persistence", "label": "Durable State Store" }
       ]
     }
   ],
   "flows": [
-    { "from": "api", "to": "logic", "label": "Validated Requests" },
-    { "from": "logic", "to": "storage", "label": "Persistent State & Export/Import" }
+    { "from": "clients", "to": "service", "label": "HTTPS / Bearer Token" },
+    { "from": "service", "to": "storage", "label": "Filesystem State" }
   ]
 }
 ```
 
-## Work Items
+## Work Items & Roadmap
 
-1. **Core Domain & Storage (`stage-1/`)**: Implement versions, ranges, days, tokens, releases, advisories, deployments, scans, changes, exposures calculation, risk calculation, planning engine (rules 3 & 4), idempotency, stale time checks, and state export/import (`/_test/export`, `/_test/import`, `/_test/reset`).
-2. **HTTP Server & Docker (`stage-1/`)**: Implement HTTP API endpoints as specified in spec, auth handling, error shapes (`401`, `403`, `404`, `409`, `422`), Dockerfile, and `RUN.md`.
-3. **Independent Verification**: Auditor verifies behavior and test suite.
-
-Components: router, idempotency, domain_rules, sqlite_store
+1. **Stage 1 Implementation** (`@a7med851/implementer`)
+   - **Scope:** Build the complete Exposure service in `stage-1/`: source code, `Dockerfile`, and `RUN.md` that builds and starts it with no manual steps. Implement all required endpoints (`/health`, `/_test/reset`, `POST /tokens`, `POST /releases`, `POST /advisories`, `POST /advisories/{id}/exploited`, `POST /deployments/{id}/scans`, `GET /deployments/{id}`, `POST /deployments/{id}/changes`, `GET /exposures`, `POST /plans`, `GET /summary`), validation, token roles, stale day checks (`409 stale_time`), exposure calculations, risk calculations, and plan slot selection.
+   - **Acceptance Check:** Passes all functional requirements, builds via `Dockerfile`, starts via `RUN.md`, and survives container restart.
+2. **Auditor Verification** (`@a7med851/auditor`)
+   - **Scope:** Independently verify the Implementer's revision using `/tmp/gate.sh` and test suite.
+   - **Acceptance Check:** `/tmp/gate.sh` passes successfully on the committed revision.
